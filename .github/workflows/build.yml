@@ -18,4 +18,4 @@ jobs:
       - name: install
         run: yarn --immutable
       - name: build
-        run: yarn build:main
+        run: yarn build
