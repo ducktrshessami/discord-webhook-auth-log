@@ -1,18 +1,26 @@
-/**
- * Welcome to Cloudflare Workers! This is your first worker.
- *
- * - Run `npm run dev` in your terminal to start a development server
- * - Open a browser tab at http://localhost:8787/ to see your worker in action
- * - Run `npm run deploy` to publish your worker
- *
- * Bind resources to your worker in `wrangler.jsonc`. After adding bindings, a type definition for the
- * `Env` object can be regenerated with `npm run cf-typegen`.
- *
- * Learn more at https://developers.cloudflare.com/workers/
- */
+import { ApplicationWebhookType } from "discord-api-types/v10";
+import { HandlerEnv } from "./env";
+import { PayloadValidationError } from "./error";
+import { ack, logPayload, parseRequest, validatePayload } from "./incoming";
 
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
-		return new Response("Hello World!");
+		try {
+			const payload = await parseRequest(request, env);
+			switch (true) {
+				case validatePayload(payload): logPayload(payload, env, ctx);
+				case payload.type === ApplicationWebhookType.Ping: return ack();
+				default: throw new PayloadValidationError("Invalid event");
+			}
+		}
+		catch (err: any) {
+			console.error(err);
+			if ("code" in err) {
+				return new Response(err.message, { status: err.code });
+			}
+			else {
+				return new Response(err.message, { status: 500 });
+			}
+		}
 	},
-} satisfies ExportedHandler<Env>;
+} satisfies ExportedHandler<HandlerEnv>;
