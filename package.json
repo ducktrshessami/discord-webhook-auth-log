@@ -8,7 +8,6 @@
 		"start": "wrangler dev",
 		"test": "vitest",
 		"cf-typegen": "wrangler types",
-		"prebuild": "yarn cf-typegen",
 		"build": "tsc"
 	},
 	"dependencies": {
