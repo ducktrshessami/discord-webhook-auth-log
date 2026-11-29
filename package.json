@@ -11,6 +11,10 @@
 		"prebuild": "yarn cf-typegen",
 		"build": "tsc"
 	},
+	"dependencies": {
+		"discord-api-types": "^0.38.60",
+		"discord-verify": "^1.2.0"
+	},
 	"devDependencies": {
 		"@types/node": "^26.6.11",
 		"typescript": "^5.5.2",
