@@ -769,7 +769,7 @@ devtools-protocol@0.0.1182435:
   resolved "https://registry.yarnpkg.com/devtools-protocol/-/devtools-protocol-0.0.1182435.tgz#68155464f987d66390fae28b02782a1b9c153a0c"
   integrity sha512-EmlkWb62wSbQNE1gRZZsi4KZYRaF5Skpp183LhRU7+sadKR06O1dHCjZmFSEG6Kv7P6S/UYLxcY3NlYwqKM99w==
 
-discord-api-types@^0.38.32, discord-api-types@^0.38.33, discord-api-types@^0.38.50, discord-api-types@^0.38.60:
+discord-api-types@^0.38.32, discord-api-types@^0.38.33, discord-api-types@^0.38.50:
   version "0.38.60"
   resolved "https://registry.yarnpkg.com/discord-api-types/-/discord-api-types-0.38.60.tgz#df5ede47975b3c0c1c3d2551dbcc8786423f7b7b"
   integrity sha512-2xPScuQP3WOf3H4EKWLzvnhlfNl8sBMD+krT8CcjMVJa6o9D/6ssOSgKPTvHyIhQDKUX+gvUJZ43U4HqE+6tsA==
