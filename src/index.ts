@@ -1,14 +1,19 @@
 import { ApplicationWebhookType } from "discord-api-types/v10";
 import { HandlerEnv } from "./env";
 import { PayloadValidationError } from "./error";
-import { ack, logPayload, parseRequest, validatePayload } from "./incoming";
+import { ack, parseRequest, validatePayload } from "./incoming";
+import { logPayload, resolveWebhookOptions } from "./outgoing";
 
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
 		try {
 			const payload = await parseRequest(request, env);
 			switch (true) {
-				case validatePayload(payload): logPayload(payload, env, ctx);
+				case validatePayload(payload): ctx.waitUntil(logPayload(payload, env, resolveWebhookOptions({
+					id: env.DISCORD_WEBHOOK_ID,
+					token: env.DISCORD_WEBHOOK_TOKEN,
+					url: env.DISCORD_WEBHOOK_URL
+				})));
 				case payload.type === ApplicationWebhookType.Ping: return ack();
 				default: throw new PayloadValidationError("Invalid event");
 			}

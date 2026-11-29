@@ -16,12 +16,8 @@ export function ack(): Response {
     return new Response(null, { status: 204 });
 }
 
-type AuthorizationPayload = APIWebhookEventBase<ApplicationWebhookType.Event, APIWebhookEventEventBase<ApplicationWebhookEventType.ApplicationAuthorized, APIWebhookEventApplicationAuthorizedData> | APIWebhookEventEventBase<ApplicationWebhookEventType.ApplicationDeauthorized, APIWebhookEventApplicationDeauthorizedData>>;
+export type AuthorizationPayload = APIWebhookEventBase<ApplicationWebhookType.Event, APIWebhookEventEventBase<ApplicationWebhookEventType.ApplicationAuthorized, APIWebhookEventApplicationAuthorizedData> | APIWebhookEventEventBase<ApplicationWebhookEventType.ApplicationDeauthorized, APIWebhookEventApplicationDeauthorizedData>>;
 
 export function validatePayload(payload: APIWebhookEvent): payload is AuthorizationPayload {
     return [ApplicationWebhookEventType.ApplicationAuthorized, ApplicationWebhookEventType.ApplicationDeauthorized].includes(payload.event?.type!);
-}
-
-export function logPayload(payload: AuthorizationPayload, env: HandlerEnv, ctx: ExecutionContext): void {
-
 }
