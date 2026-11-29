@@ -1,4 +1,4 @@
-import { APIWebhookEvent, APIWebhookEventApplicationAuthorizedData, APIWebhookEventApplicationDeauthorizedData, APIWebhookEventBase, APIWebhookEventEventBase, ApplicationWebhookEventType, ApplicationWebhookType } from "discord-api-types/v10";
+import { APIWebhookEvent, APIWebhookEventApplicationAuthorizedData, APIWebhookEventApplicationDeauthorizedData, APIWebhookEventBase, APIWebhookEventEventBase, ApplicationWebhookEventType, ApplicationWebhookType } from "@discordjs/core/http-only";
 import { isValidRequest } from "discord-verify";
 import { HandlerEnv } from "./env";
 import { RequestValidationError } from "./error";

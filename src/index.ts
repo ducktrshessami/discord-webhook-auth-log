@@ -1,4 +1,4 @@
-import { ApplicationWebhookType } from "discord-api-types/v10";
+import { ApplicationWebhookType } from "@discordjs/core/http-only";
 import { HandlerEnv } from "./env";
 import { PayloadValidationError } from "./error";
 import { ack, parseRequest, validatePayload } from "./incoming";
